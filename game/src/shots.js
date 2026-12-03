@@ -34,8 +34,22 @@ export function stageShot(name, world) {
     return { screen: SCREEN_TITLE, best: 0 };
   }
   if (name === 'over') {
-    // Idle: never spell, so the lamp drains, flames go out one by one.
+    // Play a real night first, then idle: the lamp drains, flames go out one
+    // by one, and the game-over screen carries a real run behind it.
     world.startGame();
+    let lastSubmitAt = 0;
+    for (let i = 0; i < 300 / STEP; i += 1) {
+      const t = i * STEP;
+      if (world.state.screen === SCREEN_PLAY && t - lastSubmitAt >= 2) {
+        playOneWord(world);
+        lastSubmitAt = t;
+      }
+      if (world.state.screen === SCREEN_UPGRADE) {
+        world.chooseUpgrade(0);
+        break;
+      }
+      if (world.step(STEP, false) & EVENT_OVER) break;
+    }
     for (let i = 0; i < OVER_LIMIT_SECONDS / STEP; i += 1) {
       if (world.step(STEP, false) & EVENT_OVER) break;
     }

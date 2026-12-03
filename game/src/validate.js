@@ -73,5 +73,6 @@ export function validateWord(word, night, tiles, upgrades) {
     score,
     fuel: 8 + finalWord.length * 2,
     longBonus,
+    word: finalWord,
   };
 }

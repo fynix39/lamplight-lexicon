@@ -171,7 +171,7 @@ export function createWorld(random) {
     state.lamp = Math.min(LAMP.max, state.lamp + result.fuel);
     state.submitted += 1;
     state.totalWords += 1;
-    if (word.length > state.bestWord.length) state.bestWord = word;
+    if (result.word.length > state.bestWord.length) state.bestWord = result.word;
     state.current = [];
     state.feedback = { text: result.reason, good: true };
     if (state.submitted >= n.wordsNeeded) {
